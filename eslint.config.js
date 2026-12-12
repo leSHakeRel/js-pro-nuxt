@@ -10,7 +10,10 @@ export default tseslint.config(
       '**/node_modules/**',
       '**/.nuxt/**',
       '**/.output/**',
-      '**/.git/**'
+      '**/.git/**',
+      // отдельный минимальный Nuxt-проект линтуется собственными правилами
+      '**/nuxt-app/**',
+      '**/plans/**'
     ]
   },
   ...pluginVue.configs['flat/recommended'],
