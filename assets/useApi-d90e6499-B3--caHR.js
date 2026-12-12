@@ -1,0 +1,1 @@
+import{f as e,t}from"./index-c4HqnOmw.js";function n(n){return e(t)}export{n as t};
