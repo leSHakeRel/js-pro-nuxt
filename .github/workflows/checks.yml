@@ -17,3 +17,17 @@ jobs:
       - run: npm ci
       - run: npm run lint:ci
       - run: npm run test:run
+
+  # Домашнее задание: сборка минимального Nuxt 3 проекта на ветке nuxt
+  build-nuxt:
+    if: github.ref == 'refs/heads/nuxt'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.x"
+          cache: npm
+          cache-dependency-path: nuxt-app/package-lock.json
+      - run: npm ci --prefix nuxt-app
+      - run: npm run build:nuxt
